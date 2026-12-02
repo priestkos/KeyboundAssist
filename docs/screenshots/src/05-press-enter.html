@@ -5,20 +5,7 @@
     <title>Mock-up: Word ready — Press Enter</title>
     <link rel="stylesheet" href="common.css" />
     <style>
-      .dalamud-window {
-        bottom: 48px;
-        right: 48px;
-        width: 360px;
-      }
-      .enter-hint {
-        position: absolute;
-        bottom: 188px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 13px;
-        color: #c9a227;
-        letter-spacing: 0.05em;
-      }
+      .enter-hint { position: absolute; bottom: 188px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #c9a227; letter-spacing: 0.05em; }
     </style>
   </head>
   <body>
@@ -26,28 +13,13 @@
     <div class="duty-title">Keybound Brawler</div>
     <div class="mockup-banner">Mock-up</div>
     <div class="scene-label">Completion state, auto-send off — plugin stops; player submits with Enter</div>
-
     <div class="duty-hud">
-      <div class="enemy-prompt" style="top: 280px; left: 520px">slash</div>
+      <div class="enemy-prompt" style="top: 280px; left: 300px">slash</div>
       <div class="input-bar">slash</div>
       <div class="enter-hint">▼ Press Enter to submit (auto-send is off, the default)</div>
     </div>
-
-    <div class="dalamud-window">
-      <div class="dalamud-title">Keybound Assist</div>
-      <div class="dalamud-body">
-        <label class="row">
-          <input type="checkbox" class="checkbox" checked disabled />
-          Fill prompts for me
-        </label>
-        <div class="separator"></div>
-        <p class="help-text">
-          The plugin types the word and stops. Press Enter yourself to submit it, and the next prompt is filled once the field is empty again.
-        </p>
-        <div class="separator"></div>
-        <p class="status-line">'slash' is typed. Press Enter.</p>
-      </div>
-    </div>
-
+    <div class="assist-window" style="top: 64px; right: 48px;" data-assist='{"wins": 37, "syncStatus": "Achievements: 37 clears, read 14:52.", "words": [["slash", 19], ["bolt", 14], ["strike", 11], ["guardian", 8], ["meteor", 6], ["thunderclap", 4], ["explosion", 2]], "status": "\u0027slash\u0027 is typed. Press Enter.", "id": "w5"}'></div>
+    <script src="assist-window.js"></script>
+    <script>AssistWindow.renderAll();</script>
   </body>
 </html>

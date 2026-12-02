@@ -56,39 +56,22 @@
         padding: 8px 16px;
       }
 
-      .s1 .win { top: 152px; left: 64px; width: 460px; }
-      /* ImGui-tight spacing so the grown window stays above the caption */
-      .s1 .dalamud-body { padding: 10px 16px 12px; }
-      .s1 .dalamud-body label.row { margin-bottom: 8px; }
-      .s1 .combo-row { margin-bottom: 8px; }
-      .s1 .separator { margin: 8px 0; }
-      .s1 .help-text { margin: 0; }
-      .s1 .text-disabled.under-combo { margin: -2px 0 8px; font-size: 12px; }
-      .s1 .wins-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-      .s1 .imgui-button { padding: 3px 10px; font-size: 13px; color: #eee; background: #2f4a66; border: 1px solid #3d5f82; border-radius: 3px; }
-      .s1 .wins-sync { margin: 0 0 8px; font-size: 12px; color: #777; }
-      .s1 .collapsing-header { padding: 4px 8px; background: #2f4a66; border-radius: 2px; color: #eee; }
-      .s1 .collapsing-header::before { content: "\25B8  "; }
-      .s2 .win { top: 48px; right: 48px; width: 340px; }
-      .s2 .ep1 { top: 220px; left: 180px; }
-      .s2 .ep2 { top: 280px; left: 520px; }
-      .s2 .ep3 { top: 340px; left: 860px; }
-      .s2 .cast-bar { top: 236px; left: 500px; opacity: 0; }
-      .s3 .win { top: 64px; right: 48px; width: 360px; }
-      .s3 .ep-near { top: 300px; left: 640px; }
-      .s3 .ep-far { top: 260px; left: 320px; opacity: 0.75; }
-      .s3 .ep-veiled { top: 380px; left: 480px; }
-      .s4 .win { top: 64px; right: 48px; width: 360px; }
-      .s4 .ep-grey { top: 250px; left: 300px; transition: none; }
-      .s4 .ep-next { top: 300px; left: 640px; }
-      .s4 .ep-other { top: 220px; left: 900px; }
-      .s4 .grey-note { position: absolute; top: 290px; left: 262px; font-size: 13px; color: #9a9aa2; opacity: 0; }
-      .s6 .win { top: 48px; right: 48px; width: 320px; opacity: 0.92; }
+      .win { top: 72px; right: 48px; }
+      .s2 .ep1 { top: 220px; left: 140px; }
+      .s2 .ep2 { top: 290px; left: 380px; }
+      .s2 .ep3 { top: 350px; left: 600px; }
+      .s2 .cast-bar { top: 246px; left: 360px; opacity: 0; }
+      .s3 .ep-far { top: 250px; left: 150px; opacity: 0.75; }
+      .s3 .ep-near { top: 310px; left: 440px; }
+      .s3 .ep-veiled { top: 390px; left: 250px; }
+      .s4 .ep-grey { top: 250px; left: 420px; transition: none; }
+      .s4 .ep-next { top: 300px; left: 220px; }
+      .s4 .ep-other { top: 210px; left: 620px; }
+      .s4 .grey-note { position: absolute; top: 290px; left: 382px; font-size: 13px; color: #9a9aa2; opacity: 0; }
       /* clear of the bottom caption */
       .s6 .chat-panel { bottom: 92px; width: 760px; max-height: none; }
       .s6 .chat-line { margin-bottom: 2px; }
       .s6 .chat-input-hint { bottom: 70px; }
-      .s5 .win { top: 140px; right: 48px; width: 400px; }
       .s5 .enter-hint {
         position: absolute;
         bottom: 188px;
@@ -96,24 +79,6 @@
         transform: translateX(-50%);
         font-size: 13px;
         color: #c9a227;
-      }
-
-      .control-press {
-        transform: scale(0.97);
-        filter: brightness(1.08);
-      }
-
-      label.row.control-press,
-      .delay-range-row.control-press,
-      .combo-row.control-press {
-        transform: none;
-      }
-
-      label.row.control-press .checkbox,
-      .delay-range-row.control-press input,
-      .combo-row.control-press select {
-        transform: scale(0.94);
-        filter: brightness(1.12);
       }
 
       .chat-line {
@@ -181,48 +146,7 @@
       <div class="game-backdrop"></div>
       <div class="duty-title">Keybound Brawler · MOCK SCENE</div>
       <div class="beat-label">Settings — fill, delay, auto-send, target, wins, words</div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <label class="row" id="s1-check-row">
-            <input type="checkbox" class="checkbox" id="s1-check" checked />
-            Fill prompts for me
-          </label>
-          <div class="delay-range-row" id="s1-delay-row">
-            <div class="label">Delay per character (ms)</div>
-            <div class="delay-range-values">
-              <input type="number" id="s1-delay-min" value="150" disabled />
-              <span class="sep">—</span>
-              <input type="number" id="s1-delay-max" value="300" disabled />
-            </div>
-          </div>
-          <p class="text-disabled">Each character draws a new delay in this range. Equal ends = fixed.</p>
-          <label class="row">
-            <input type="checkbox" class="checkbox" disabled />
-            Send the word automatically
-          </label>
-          <div class="combo-row" id="s1-target-row">
-            <div class="label">Target</div>
-            <select id="s1-target">
-              <option value="shortest" selected>Shortest prompt</option>
-              <option value="nearest">Nearest enemy</option>
-              <option value="threat">Threat</option>
-            </select>
-          </div>
-          <p class="text-disabled under-combo" id="s1-threat-help" style="display: none">Needles Cactuar, enemies at the barrier, casting adds, Cactuars, adds, then the boss; lowest first.</p>
-          <div class="separator"></div>
-          <p class="help-text">The plugin types the word and stops. Press Enter yourself to submit it, and the next prompt is filled once the field is empty again.</p>
-          <div class="separator"></div>
-          <p class="status-line" id="s1-status">Typing 'slash'.</p>
-          <div class="separator"></div>
-          <div class="wins-row">
-            <span>Wins: 37</span>
-            <button class="imgui-button" disabled>Sync from achievements</button>
-          </div>
-          <p class="wins-sync">Achievements: 37 clears, read 14:52.</p>
-          <div class="collapsing-header">Words seen (7)</div>
-        </div>
-      </div>
+      <div class="assist-window win" id="s1-win"></div>
     </div>
 
     <div id="scene2" class="scene s2">
@@ -236,12 +160,7 @@
         <div class="enemy-prompt ep3">meteor</div>
         <div class="input-bar" id="s2-input">b</div>
       </div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <p class="status-line" id="s2-status">Typing 'bolt'.</p>
-        </div>
-      </div>
+      <div class="assist-window win" id="s2-win"></div>
     </div>
 
     <div id="scene3" class="scene s3">
@@ -259,18 +178,7 @@
         </div>
         <div class="input-bar" id="s3-input">st</div>
       </div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <div class="combo-row" id="s3-target-row">
-            <div class="label">Target</div>
-            <select id="s3-target" disabled>
-              <option selected>Nearest enemy</option>
-            </select>
-          </div>
-          <p class="status-line">Typing 'strike'.</p>
-        </div>
-      </div>
+      <div class="assist-window win" id="s3-win"></div>
     </div>
 
     <div id="scene4" class="scene s4">
@@ -278,18 +186,13 @@
       <div class="duty-title">Keybound Brawler</div>
       <div class="beat-label">Grey box — the word is dropped, the next one picked</div>
       <div class="duty-hud">
-        <div class="enemy-prompt ep-grey" id="s4-grey">explosion</div>
+        <div class="enemy-prompt ep-grey nearest" id="s4-grey">explosion</div>
         <div class="grey-note" id="s4-note">box went grey → cleared, never a target</div>
         <div class="enemy-prompt ep-next" id="s4-next">meteor</div>
         <div class="enemy-prompt ep-other">thunderclap</div>
         <div class="input-bar" id="s4-input">e</div>
       </div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <p class="status-line" id="s4-status">Typing 'explosion'.</p>
-        </div>
-      </div>
+      <div class="assist-window win" id="s4-win"></div>
     </div>
 
     <div id="scene6" class="scene s6">
@@ -311,17 +214,7 @@
         <div class="chat-line plugin" data-at="13.30">[Keybound Assist] Usage: /keyboundassist [on|off|status]</div>
       </div>
       <div class="chat-input-hint">Illustrative chat lines — not a real client log</div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <label class="row">
-            <input type="checkbox" class="checkbox" id="s6-check" checked disabled />
-            Fill prompts for me
-          </label>
-          <div class="separator"></div>
-          <p class="status-line" id="s6-status">Not in Keybound Brawler.</p>
-        </div>
-      </div>
+      <div class="assist-window win" id="s6-win"></div>
     </div>
 
     <div id="scene5" class="scene s5">
@@ -329,33 +222,12 @@
       <div class="duty-title">Keybound Brawler</div>
       <div class="beat-label">Word complete — you press Enter, or turn on auto-send</div>
       <div class="duty-hud">
-        <div class="enemy-prompt" id="s5-prompt" style="top: 280px; left: 420px">slash</div>
-        <div class="enemy-prompt" style="top: 330px; left: 640px">meteor</div>
+        <div class="enemy-prompt" id="s5-prompt" style="top: 280px; left: 300px">slash</div>
+        <div class="enemy-prompt" style="top: 330px; left: 560px">meteor</div>
         <div class="input-bar" id="s5-input">slash</div>
         <div class="enter-hint" id="s5-enter-hint">Press Enter to submit (auto-send is off, the default)</div>
       </div>
-      <div class="dalamud-window win">
-        <div class="dalamud-title">Keybound Assist</div>
-        <div class="dalamud-body">
-          <label class="row" id="s5-auto-row">
-            <input type="checkbox" class="checkbox" id="s5-auto" disabled />
-            Send the word automatically
-          </label>
-          <div id="s5-delay" style="display: none">
-            <div class="delay-range-row">
-              <div class="label">Delay before sending (ms)</div>
-              <div class="delay-range-values">
-                <input type="number" value="300" disabled />
-                <span class="sep">—</span>
-                <input type="number" value="500" disabled />
-              </div>
-            </div>
-            <p class="text-disabled">Waited after the last letter, drawn fresh per word. Default 300-500.</p>
-          </div>
-          <div class="separator"></div>
-          <p class="status-line" id="s5-status">'slash' is typed. Press Enter.</p>
-        </div>
-      </div>
+      <div class="assist-window win" id="s5-win"></div>
     </div>
 
     <div class="video-caption" id="caption">Keybound Assist — mock-up walkthrough</div>
@@ -372,55 +244,72 @@
       </svg>
     </div>
 
+    <script src="../../screenshots/src/assist-window.js"></script>
     <script>
       const scenes = [
         { id: "scene1", start: 0, end: 2.6, caption: "Settings window — Fill prompts, delay range, auto-send, Threat target, wins, words seen" },
         { id: "scene2", start: 2.2, end: 4.6, caption: "In-duty typing — stops as soon as Dynamic Sensory Jammer starts casting, not partway through" },
         { id: "scene3", start: 4.2, end: 6.6, caption: "Cryptic Communications read + Nearest enemy targeting" },
-        { id: "scene4", start: 6.2, end: 8.8, caption: "Greyed-out box — the half-typed word is cleared and the next target typed" },
+        { id: "scene4", start: 6.2, end: 8.8, caption: "Greyed-out box — the half-typed word is cleared and the next nearest typed" },
         { id: "scene5", start: 8.4, end: 11.6, caption: "Word complete — press Enter, or auto-send after a fresh 300–500 ms delay" },
         { id: "scene6", start: 11.2, end: 15.0, caption: "Commands — /keyboundassist status, on/off, and usage in chat" },
       ];
 
+      const WORDS = [["slash", 19], ["bolt", 14], ["strike", 11], ["guardian", 8], ["meteor", 6], ["thunderclap", 4], ["explosion", 2]];
+      // delayMax carries the 220 the first scene drags the upper end to.
+      const BASE = { delayMax: 220, wins: 37, syncStatus: "Achievements: 37 clears, read 14:52.", words: WORDS };
+      function drawWindow(id, state) {
+        AssistWindow.render(document.getElementById(id), Object.assign({}, BASE, state, { id }));
+      }
+
       const boltChars = "bolt";
       const CAST_AT = 3.4;
       const strikeChars = "strike";
-
-      const S5X = 857, S5Y = 200;
       const explosionChars = "explosion";
       const meteorChars = "meteor";
       const GREY_AT = 7.3;
+
+      // Scene 1: drag the upper delay end 300 -> 220 (DragInt speed 1: one ms per pixel), then pick Threat.
+      const DRAG_AT = 1.25, DRAG_END = 1.85, DRAG_PX = 80;
+      const COMBO_AT = 1.98, PICK_AT = 2.3;
+      // Scene 5: tick "Send the word automatically"; the drawn delay is 412 ms.
       const AUTO_CLICK = 9.3;
       const SENT_AT = AUTO_CLICK + 0.412;
 
+      // Click targets are measured from the rendered window (layout offsets, so the scene's
+      // fade transform does not move them), never placed by eye.
+      function centre(el) {
+        let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+        for (let n = el; n && n !== document.body; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+        return { x: Math.round(x), y: Math.round(y) };
+      }
+      drawWindow("s1-win", { target: 0, status: "Typing 'slash'.", comboOpen: true });
+      const DELAY_MAX = centre(document.getElementById("s1-win-delay-max"));
+      const COMBO = centre(document.querySelector("#s1-win-target .im-combo"));
+      const THREAT = centre(document.getElementById("s1-win-item2"));
+      drawWindow("s5-win", { status: "'slash' is typed. Press Enter." });
+      const AUTO = centre(document.querySelector("#s5-win-auto .im-box"));
+
       const clicks = [
-        { t: 0.68, x: 89, y: 208 },
-        { t: 1.32, x: 197, y: 262 },
-        { t: 2.04, x: 161, y: 370 },
-        { t: 4.45, x: 950, y: 150 },
-        { t: AUTO_CLICK, x: S5X, y: S5Y },
-        { t: 11.79, x: 180, y: 580 },
+        { t: DRAG_AT, x: DELAY_MAX.x, y: DELAY_MAX.y },
+        { t: COMBO_AT, x: COMBO.x, y: COMBO.y },
+        { t: PICK_AT, x: THREAT.x, y: THREAT.y },
+        { t: AUTO_CLICK, x: AUTO.x, y: AUTO.y },
       ];
 
       const cursorPath = [
         { t: 0.25, x: 640, y: 420 },
-        { t: 0.61, x: 89, y: 208 },
-        { t: 1.11, x: 89, y: 208 },
-        { t: 1.25, x: 197, y: 262 },
-        { t: 1.82, x: 205, y: 262 },
-        { t: 1.96, x: 161, y: 370 },
-        { t: 2.39, x: 640, y: 420 },
-        { t: 4.2, x: 640, y: 320 },
-        { t: 4.38, x: 950, y: 150 },
-        { t: 5.2, x: 700, y: 318 },
+        { t: 0.9, x: DELAY_MAX.x, y: DELAY_MAX.y },
+        { t: DRAG_AT, x: DELAY_MAX.x, y: DELAY_MAX.y },
+        { t: DRAG_END, x: DELAY_MAX.x - DRAG_PX, y: DELAY_MAX.y },
+        { t: COMBO_AT - 0.08, x: COMBO.x, y: COMBO.y },
+        { t: COMBO_AT + 0.04, x: COMBO.x, y: COMBO.y },
+        { t: PICK_AT - 0.06, x: THREAT.x, y: THREAT.y },
+        { t: 2.5, x: THREAT.x - 60, y: THREAT.y + 80 },
         { t: 8.6, x: 700, y: 420 },
-        { t: 9.15, x: S5X, y: S5Y },
-        { t: 9.5, x: S5X, y: S5Y },
+        { t: AUTO_CLICK - 0.15, x: AUTO.x, y: AUTO.y },
+        { t: AUTO_CLICK + 0.2, x: AUTO.x, y: AUTO.y },
         { t: 10.6, x: 760, y: 470 },
-        { t: 11.3, x: 200, y: 560 },
-        { t: 11.7, x: 180, y: 580 },
-        { t: 12.0, x: 180, y: 580 },
-        { t: 14.0, x: 640, y: 400 },
       ];
 
       function easeInOutCubic(x) {
@@ -446,13 +335,11 @@
           opacity = 0;
           ty = -10;
         } else if (t < start + fade) {
-          const p = (t - start) / fade;
-          const e = easeOutCubic(p);
+          const e = easeOutCubic((t - start) / fade);
           opacity = e;
           ty = 14 * (1 - e);
         } else if (t > end - fade) {
-          const p = (end - t) / fade;
-          const e = easeOutCubic(p);
+          const e = easeOutCubic((end - t) / fade);
           opacity = e;
           ty = -10 * (1 - e);
         } else {
@@ -492,9 +379,7 @@
         const dt = t - click.t;
         if (dt < 0 || dt > 0.45) return null;
         const p = dt / 0.45;
-        const scale = 1 + p * 4.5;
-        const opacity = (1 - p) * 0.85;
-        return { left: click.x, top: click.y, transform: `scale(${scale})`, opacity };
+        return { left: click.x, top: click.y, transform: `scale(${1 + p * 4.5})`, opacity: (1 - p) * 0.85 };
       }
 
       function caretVisible(t, rate = 2) {
@@ -515,135 +400,104 @@
         }
         document.getElementById("caption").textContent = cap;
 
-        const s1Opacity = sceneMotion(t, scenes[0].start, scenes[0].end).opacity;
-        if (s1Opacity > 0.05) {
-          const check = document.getElementById("s1-check");
-          const checkRow = document.getElementById("s1-check-row");
-          const delayMin = document.getElementById("s1-delay-min");
-          const delayMax = document.getElementById("s1-delay-max");
-          const delayRow = document.getElementById("s1-delay-row");
-          const target = document.getElementById("s1-target");
-          const targetRow = document.getElementById("s1-target-row");
-
-          let enabled = true;
-          if (t >= 0.68 && t < 1.0) enabled = false;
-          check.checked = enabled;
-
+        if (sceneMotion(t, scenes[0].start, scenes[0].end).opacity > 0.05) {
           let maxDelay = 300;
-          if (t >= 1.32 && t < 1.85) {
-            const p = easeInOutCubic((t - 1.32) / 0.53);
-            maxDelay = Math.round(300 - 80 * p);
-          } else if (t >= 1.85) {
-            maxDelay = 220;
-          }
-          delayMin.value = "150";
-          delayMax.value = String(maxDelay);
-
-          target.value = t >= 2.04 ? "threat" : "shortest";
-          document.getElementById("s1-threat-help").style.display = t >= 2.04 ? "" : "none";
-
-          checkRow.classList.toggle("control-press", pressActive(t, 0.68));
-          delayRow.classList.toggle("control-press", pressActive(t, 1.32) || (t >= 1.32 && t <= 1.85));
-          targetRow.classList.toggle("control-press", pressActive(t, 2.04));
+          if (t >= DRAG_AT && t < DRAG_END) maxDelay = Math.round(300 - DRAG_PX * easeInOutCubic((t - DRAG_AT) / (DRAG_END - DRAG_AT)));
+          else if (t >= DRAG_END) maxDelay = 300 - DRAG_PX;
+          const dragging = t >= DRAG_AT && t <= DRAG_END;
+          drawWindow("s1-win", {
+            delayMax: maxDelay,
+            target: t >= PICK_AT ? 2 : 0,
+            comboOpen: t >= COMBO_AT && t < PICK_AT,
+            status: "Typing 'slash'.",
+            press: dragging ? "delay" : pressActive(t, COMBO_AT) ? "target" : "",
+          });
         }
 
-        const s2Opacity = sceneMotion(t, scenes[1].start, scenes[1].end).opacity;
-        if (s2Opacity > 0.05) {
+        if (sceneMotion(t, scenes[1].start, scenes[1].end).opacity > 0.05) {
           // The hold starts with the cast: the field stays at what was typed when the bar appeared.
           const casting = t >= CAST_AT;
           const n = Math.min(boltChars.length, Math.max(0, Math.floor((Math.min(t, CAST_AT) - 2.5) * 2.5)));
           document.getElementById("s2-cast").style.opacity = casting ? "1" : "0";
           document.getElementById("s2-cast-fill").style.width = casting ? `${clamp((t - CAST_AT) / 5, 0, 1) * 100}%` : "0%";
-          const text = boltChars.slice(0, n);
           const input = document.getElementById("s2-input");
           const caret = n < boltChars.length && caretVisible(t) ? '<span class="typing-caret"></span>' : "";
-          input.innerHTML = text + caret;
+          input.innerHTML = boltChars.slice(0, n) + caret;
           input.classList.toggle("focused", n > 0 && n < boltChars.length);
           const prompt = document.getElementById("s2-prompt");
           prompt.style.transform = n > 0 ? "scale(1.03)" : "";
           prompt.style.boxShadow = n > 0 ? "0 0 16px rgba(125, 216, 125, 0.35)" : "";
-          document.getElementById("s2-status").textContent = casting ? "Holding - Dynamic Sensory Jammer is locking input." : "Typing 'bolt'.";
+          drawWindow("s2-win", { status: casting ? "Holding - Dynamic Sensory Jammer is locking input." : "Typing 'bolt'." });
         }
 
-        const s3Opacity = sceneMotion(t, scenes[2].start, scenes[2].end).opacity;
-        if (s3Opacity > 0.05) {
-          const local = t - 4.5;
-          const n = Math.min(strikeChars.length, Math.max(2, Math.floor(local * 2.2)));
+        if (sceneMotion(t, scenes[2].start, scenes[2].end).opacity > 0.05) {
+          const n = Math.min(strikeChars.length, Math.max(2, Math.floor((t - 4.5) * 2.2)));
           document.getElementById("s3-input").textContent = strikeChars.slice(0, n);
           document.getElementById("s3-prompt").style.transform = t >= 4.5 ? "scale(1.04)" : "";
-          document.getElementById("s3-target-row").classList.toggle("control-press", pressActive(t, 4.45));
+          drawWindow("s3-win", { target: 1, status: "Typing 'strike'." });
         }
 
-        const s4Opacity = sceneMotion(t, scenes[3].start, scenes[3].end).opacity;
-        if (s4Opacity > 0.05) {
+        if (sceneMotion(t, scenes[3].start, scenes[3].end).opacity > 0.05) {
+          // Nearest enemy mode: explosion is the nearest until its box greys, then meteor is.
           const grey = t >= GREY_AT;
           const input = document.getElementById("s4-input");
           let text;
           if (!grey) text = explosionChars.slice(0, clamp(1 + Math.floor((t - 6.4) * 3.5), 1, 5));
           else text = meteorChars.slice(0, clamp(Math.floor((t - GREY_AT - 0.25) * 3.5) + 1, 0, meteorChars.length));
           input.innerHTML = text + (caretVisible(t) ? '<span class="typing-caret"></span>' : "");
-          document.getElementById("s4-grey").classList.toggle("grey", grey);
-          document.getElementById("s4-next").classList.toggle("shortest", grey);
+          const greyEl = document.getElementById("s4-grey");
+          greyEl.classList.toggle("grey", grey);
+          greyEl.classList.toggle("nearest", !grey);
+          document.getElementById("s4-next").classList.toggle("nearest", grey);
           document.getElementById("s4-note").style.opacity = grey ? "1" : "0";
-          const status = document.getElementById("s4-status");
-          if (!grey) status.textContent = "Typing 'explosion'.";
-          else if (text.length === 0) status.textContent = "Cleared 'explo' - its box went grey.";
-          else status.textContent = "Typing 'meteor'.";
+          let status;
+          if (!grey) status = "Typing 'explosion'.";
+          else if (text.length === 0) status = "Cleared 'explo' - its box went grey.";
+          else status = "Typing 'meteor'.";
+          drawWindow("s4-win", { target: 1, status });
         }
 
-        const s5Opacity = sceneMotion(t, scenes[4].start, scenes[4].end).opacity;
-        if (s5Opacity > 0.05) {
+        if (sceneMotion(t, scenes[4].start, scenes[4].end).opacity > 0.05) {
           const on = t >= AUTO_CLICK;
           const sent = t >= SENT_AT;
-          document.getElementById("s5-auto").checked = on;
-          document.getElementById("s5-delay").style.display = on ? "" : "none";
-          document.getElementById("s5-auto-row").classList.toggle("control-press", pressActive(t, AUTO_CLICK));
           const input = document.getElementById("s5-input");
           const hint = document.getElementById("s5-enter-hint");
-          const status = document.getElementById("s5-status");
+          let status;
           document.getElementById("s5-prompt").style.opacity = sent ? "0" : "1";
           if (!on) {
             input.textContent = "slash";
             hint.textContent = "Press Enter to submit (auto-send is off, the default)";
-            status.textContent = "'slash' is typed. Press Enter.";
+            status = "'slash' is typed. Press Enter.";
           } else if (!sent) {
             input.textContent = "slash";
             hint.textContent = "Auto-send on — waiting the drawn delay";
-            status.textContent = "'slash' is typed. Sending in 412 ms.";
+            status = "'slash' is typed. Sending in 412 ms.";
           } else {
             const n = clamp(Math.floor((t - SENT_AT - 0.3) * 3.5) + 1, 0, meteorChars.length);
             input.textContent = meteorChars.slice(0, n);
             hint.textContent = "Sent by the field's own Enter handler — no key pressed";
-            status.textContent = t < SENT_AT + 0.3 ? "Sent 'slash'." : "Typing 'meteor'.";
+            status = t < SENT_AT + 0.3 ? "Sent 'slash'." : "Typing 'meteor'.";
           }
           input.classList.toggle("focused", !sent);
+          drawWindow("s5-win", { autoSubmit: on, status, press: pressActive(t, AUTO_CLICK) ? "auto" : "" });
         }
 
-        const s6Opacity = sceneMotion(t, scenes[5].start, scenes[5].end).opacity;
-        if (s6Opacity > 0.05) {
-          const lines = document.querySelectorAll("#s6-chat .chat-line");
-          for (const line of lines) {
-            const at = parseFloat(line.getAttribute("data-at"));
-            const p = clamp((t - at) / 0.28, 0, 1);
-            const e = easeOutCubic(p);
+        if (sceneMotion(t, scenes[5].start, scenes[5].end).opacity > 0.05) {
+          for (const line of document.querySelectorAll("#s6-chat .chat-line")) {
+            const e = easeOutCubic(clamp((t - parseFloat(line.getAttribute("data-at"))) / 0.28, 0, 1));
             line.style.opacity = String(e);
             line.style.transform = `translateY(${6 * (1 - e)}px)`;
           }
-          document.getElementById("s6-check").checked = t < 12.14;
-          document.getElementById("s6-status").textContent = t < 12.14 ? "Not in Keybound Brawler." : "Assist is off.";
+          const on = t < 12.14;
+          drawWindow("s6-win", { enabled: on, status: on ? "Not in Keybound Brawler." : "Assist is off." });
         }
 
         const cursor = document.getElementById("mock-cursor");
         const pos = cursorAt(t);
-        const showCursor =
-          (t >= 0.2 && t <= 2.4) ||
-          (t >= 4.1 && t <= 5.2) ||
-          (t >= 8.6 && t <= 10.6) ||
-          (t >= 11.3 && t <= 14.0);
+        const showCursor = (t >= 0.2 && t <= 2.5) || (t >= 8.6 && t <= 10.6);
         cursor.classList.toggle("visible", showCursor);
         cursor.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-        const nc = nearClick(t, 0.08);
-        cursor.classList.toggle("clicking", nc !== null && showCursor);
+        cursor.classList.toggle("clicking", nearClick(t, 0.08) !== null && showCursor);
 
         const layer = document.getElementById("ripple-layer");
         layer.innerHTML = "";

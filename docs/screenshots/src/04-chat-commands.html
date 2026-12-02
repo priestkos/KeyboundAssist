@@ -5,12 +5,6 @@
     <title>Mock-up: Chat commands</title>
     <link rel="stylesheet" href="common.css" />
     <style>
-      .dalamud-window {
-        top: 48px;
-        right: 48px;
-        width: 320px;
-        opacity: 0.92;
-      }
       /* keep the last chat lines clear of the scene label and hint */
       .chat-panel { bottom: 64px; width: 760px; max-height: none; }
       .chat-line { margin-bottom: 2px; }
@@ -22,7 +16,6 @@
     <div class="duty-title">Any territory</div>
     <div class="mockup-banner">Mock-up</div>
     <div class="scene-label">Slash commands — on, off, status (chat + log)</div>
-
     <div class="chat-panel">
       <div class="chat-line echo">&gt; /keyboundassist on</div>
       <div class="chat-line echo">&gt; /keyboundassist status</div>
@@ -38,18 +31,8 @@
       <div class="chat-line plugin">[Keybound Assist] Usage: /keyboundassist [on|off|status]</div>
     </div>
     <div class="chat-input-hint">Illustrative chat lines — not a real client log</div>
-
-    <div class="dalamud-window">
-      <div class="dalamud-title">Keybound Assist</div>
-      <div class="dalamud-body">
-        <label class="row">
-          <input type="checkbox" class="checkbox" disabled />
-          Fill prompts for me
-        </label>
-        <div class="separator"></div>
-        <p class="status-line">Assist is off.</p>
-      </div>
-    </div>
-
+    <div class="assist-window" style="top: 64px; right: 48px;" data-assist='{"wins": 37, "syncStatus": "Achievements: 37 clears, read 14:52.", "words": [["slash", 19], ["bolt", 14], ["strike", 11], ["guardian", 8], ["meteor", 6], ["thunderclap", 4], ["explosion", 2]], "enabled": false, "status": "Assist is off.", "id": "w4"}'></div>
+    <script src="assist-window.js"></script>
+    <script>AssistWindow.renderAll();</script>
   </body>
 </html>
