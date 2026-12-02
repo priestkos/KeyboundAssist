@@ -59,8 +59,10 @@ internal sealed class AssistWindow(Configuration configuration, Action save, Fun
             configuration.Priority = (TargetPriority)priority;
             save();
         }
+        // Wrapped: TextDisabled does not wrap, and this line is wider than the window.
         if (configuration.Priority == TargetPriority.Threat)
-            ImGui.TextDisabled("Needles Cactuar, enemies at the barrier, casting adds, Cactuars, adds, then the boss; lowest first.");
+            using (ImRaii.PushColor(ImGuiCol.Text, ImGui.GetColorU32(ImGuiCol.TextDisabled)))
+                ImGui.TextWrapped("Needles Cactuar, enemies at the barrier, casting adds, Cactuars, adds, then the boss; lowest first.");
 
         ImGui.Separator();
         ImGui.TextWrapped(configuration.AutoSubmit
